@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoVoice · environment advocacy</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background-color: #f0f7f0;  /* soft green-white */
+      color: #1e3c2c; /* deep forest */
+      line-height: 1.6;
+    }
+
+    /* main theme: green (#2e6b3e), white (#f9fefa), blue (#3a7ca5) */
+    :root {
+      --green: #2e6b3e;
+      --light-green: #d9ead3;
+      --white: #f9fefa;
+      --blue: #2a7ca5;
+      --soft-blue: #c2e0f0;
+      --accent-sand: #f2e8d5;
+    }
+
+    .wrapper {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* header / nav */
+    header {
+      background: var(--white);
+      box-shadow: 0 4px 12px rgba(0, 40, 20, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 3px solid var(--green);
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 2rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .logo i {
+      color: var(--blue);
+      font-size: 2rem;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 0.8rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #1a4a2a;
+      font-weight: 550;
+      padding: 0.5rem 0.8rem;
+      border-radius: 30px;
+      background-color: transparent;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.95rem;
+    }
+
+    nav ul li a i {
+      color: var(--blue);
+      font-size: 1rem;
+    }
+
+    nav ul li a:hover {
+      background-color: var(--light-green);
+      color: #0e3d1e;
+    }
+
+    /* page title */
+    .page-title {
+      text-align: center;
+      margin: 2rem 0 1rem;
+      color: #1a4a2a;
+    }
+    .page-title h1 {
+      font-size: 2.5rem;
+      background: linear-gradient(145deg, var(--green), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+      border-bottom: 4px solid var(--soft-blue);
+      padding-bottom: 8px;
+    }
+    .page-title h2 {
+      font-size: 2.2rem;
+      background: linear-gradient(145deg, var(--green), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+      border-bottom: 4px solid var(--soft-blue);
+      padding-bottom: 8px;
+    }
+
+    /* cards / sections */
+    .card-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin: 2rem 0;
+    }
+
+    .topic-card {
+      background: white;
+      border-radius: 30px 30px 20px 20px;
+      box-shadow: 0 12px 24px -8px rgba(30, 60, 40, 0.2);
+      width: 280px;
+      overflow: hidden;
+      transition: 0.2s;
+      border: 1px solid var(--light-green);
+    }
+
+    .topic-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .topic-img {
+      height: 160px;
+      background-size: cover;
+      background-position: center;
+      background-color: #c8e0d0;
+      position: relative;
+    }
+
+    .img-credit {
+      position: absolute;
+      bottom: 2px;
+      right: 6px;
+      background: rgba(0,0,0,0.5);
+      color: white;
+      font-size: 0.6rem;
+      padding: 2px 6px;
+      border-radius: 12px;
+    }
+
+    .topic-content {
+      padding: 1.2rem 1rem 1.5rem;
+    }
+
+    .topic-content h3 {
+      color: var(--green);
+      margin-bottom: 0.5rem;
+      font-size: 1.5rem;
+    }
+
+    .fact {
+      background: #ebf7eb;
+      padding: 0.6rem;
+      border-radius: 18px;
+      font-size: 0.9rem;
+      margin: 1rem 0 0.6rem;
+      border-left: 5px solid var(--blue);
+    }
+
+    .fact i {
+      color: var(--blue);
+      margin-right: 5px;
+    }
+
+    .source-link {
+      font-size: 0.8rem;
+      text-align: right;
+    }
+    .source-link a {
+      color: var(--blue);
+      text-decoration: none;
+      border-bottom: 1px dotted;
+    }
+
+    /* about / contact / petition sections */
+    .info-block {
+      background: white;
+      border-radius: 40px;
+      padding: 2.2rem 2rem;
+      margin: 2.5rem 0;
+      box-shadow: 0 6px 18px #bdd9c7;
+      border: 1px solid #9fc5b0;
+    }
+
+    .columns-2 {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 1.3rem;
+      background: #e3f0f0;
+      padding: 0.8rem 1.8rem;
+      border-radius: 60px;
+      width: fit-content;
+    }
+    
+    .phone-block {
+      background: #d9ead3;
+      padding: 0.8rem 1.8rem;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.2rem;
+      margin: 10px 0;
+    }
+
+    .btn {
+      background: var(--green);
+      color: white;
+      padding: 0.8rem 2.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      border: none;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 4px 8px #a0c0a0;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .btn i {
+      margin-right: 8px;
+      color: #c3e2f0;
+    }
+
+    .btn:hover {
+      background: #195c2a;
+      transform: scale(1.02);
+    }
+
+    .petition-form input, .petition-form textarea {
+      display: block;
+      width: 100%;
+      padding: 12px 18px;
+      margin: 1rem 0;
+      border: 2px solid #c8e0d0;
+      border-radius: 40px;
+      font-size: 1rem;
+      background: var(--white);
+    }
+
+    .donation-options {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .donation-options label {
+      background: var(--soft-blue);
+      padding: 10px 20px;
+      border-radius: 40px;
+      font-weight: 500;
+    }
+
+    hr {
+      border: 1px solid var(--light-green);
+      margin: 1.5rem 0;
+    }
+
+    footer {
+      background: #1d452d;
+      color: #d9f0e0;
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 3rem;
+      border-top: 5px solid var(--blue);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <i class="fas fa-seedling"></i> 
+        <span>EcoVoice</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#home"><i class="fas fa-home"></i> home</a></li>
+          <li><a href="#animals"><i class="fas fa-paw"></i> animals</a></li>
+          <li><a href="#land"><i class="fas fa-mountain"></i> land</a></li>
+          <li><a href="#water"><i class="fas fa-water"></i> water</a></li>
+          <li><a href="#air"><i class="fas fa-wind"></i> air</a></li>
+          <li><a href="#humans"><i class="fas fa-users"></i> humans</a></li>
+          <li><a href="#petition"><i class="fas fa-hand-holding-heart"></i> petition</a></li>
+          <li><a href="#about"><i class="fas fa-leaf"></i> about</a></li>
+          <li><a href="#contact"><i class="fas fa-envelope"></i> contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrapper">
+    <!-- HOME section (introduction) -->
+    <section id="home">
+      <div class="page-title"><h1><i class="fas fa-earth-americas"></i> for a living planet</h1></div>
+      <div class="info-block" style="background: linear-gradient(130deg, #f6fef9, #e1f0fa);">
+        <p style="font-size:1.3rem; max-width:800px; margin:0 auto; text-align:center">
+          <i class="fas fa-quote-left" style="color:var(--green);"></i> 
+          We are the first generation to feel the sting of climate change, and the last that can do something about it.  
+          Our advocacy unites science, compassion, and action.
+        </p>
+      </div>
+    </section>
+
+    <!-- ANIMALS -->
+    <section id="animals">
+      <div class="page-title"><h2><i class="fas fa-paw"></i> animals under pressure</h2></div>
+      <div class="card-grid">
+        <div class="topic-card">
+          <div class="topic-img" style="background-image: url('https://images.pexels.com/photos/247431/pexels-photo-247431.jpeg?auto=compress&cs=tinysrgb&w=400');">
+            <span class="img-credit">Pexels</span>
+          </div>
+          <div class="topic-content">
+            <h3>1 million species at risk</h3>
+            <div class="fact"><i class="fas fa-exclamation-triangle"></i> IPBES: around 1 million animal/plant species face extinction, many within decades.</div>
+            <div class="source-link"><a href="https://ipbes.net/global-assessment" target="_blank">IPBES 2019 ↗</a></div>
+          </div>
+        </div>
+        <div class="topic-card">
+          <div class="topic-img" style="background-image: url('https://images.pexels.com/photos/53383/elephant-africa-kenya-savannah-53383.jpeg?auto=compress&cs=tinysrgb&w=400');">
+            <span class="img-credit">Pexels</span>
+          </div>
+          <div class="topic-content">
+            <h3>wildlife populations -69%</h3>
+            <div class="fact"><i class="fas fa-chart-line"></i> WWF Living Planet: average 69% decline in monitored vertebrates (1970-2018).</div>
+            <div class="source-link"><a href="https://livingplanet.panda.org/" target="_blank">WWF 2022 ↗</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BODIES OF LAND -->
+    <section id="land">
+      <div class="page-title"><h2><i class="fas fa-tree"></i> land & forests</h2></div>
+      <div class="card-grid">
+        <div class="topic-card">
+          <div class="topic-img" style="background-image: url('https://images.pexels.com/photos/775201/pexels-photo-775201.jpeg?auto=compress&cs=tinysrgb&w=400');">
+            <span class="img-credit">Pexels</span>
+          </div>
+          <div class="topic-content">
+            <h3>forest loss</h3>
+            <div class="fact"><i class="fas fa-leaf"></i> 10 million hectares of forest lost per year (2015-2020) – FAO. Mostly tropical.</div>
+            <div class="source-link"><a href="https://www.fao.org/forest-resources-assessment/en/" target="_blank">FAO FRA 2020 ↗</a></div>
+          </div>
+        </div>
+        <div class="topic-card">
+          <div class="topic-img" style="background-image: url('https://images.pexels.com/photos/235721/pexels-photo-235721.jpeg?auto=compress&cs=tinysrgb&w=400');">
+            <span class="img-credit">Pexels</span>
+          </div>
+          <div class="topic-content">
+            <h3>soil degradation</h3>
+            <div class="fact"><i class="fas fa-mountain"></i> 33% of land degraded globally; 24 billion tons of fertile soil lost yearly.</div>
+            <div class="source-link"><a href="https://www.unccd.int/resources/global-land-outlook" target="_blank">UNCCD GLO2 ↗</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WATER -->
+    <section id="water">
+      <div class="page-title"><h2><i class="fas fa-droplet"></i> oceans & freshwater</h2></div>
+      <div class="card-grid">
+        <div class="topic-card">
+          <div class="topic-img" style="background-image: url('https://images.pexels.com/photos/932638/pexels-photo-932638.jpeg?auto=compress&cs=tinysrgb&w=400');">
+            <span class="img-credit">Pexels</span>
+          </div>
+          <div class="topic-content">
+            <h3>ocean plastic</h3>
+            <div class="fact"><i class="fas fa-bottle-water"></i> 11 million metric tons enter ocean yearly – could triple by 2040.</div>
+            <div class="source-link"><a href="https://www.pewtrusts.org/-/media/assets/2020/07/breakingtheplasticwave_report.pdf" target="_blank">Pew/Systemiq ↗</a></div>
+          </div>
+        </div>
+        <div class="topic-card">
+          <div class="topic-img" style="background-image: url('https://images.pexels.com/photos/847393/pexels-photo-847393.jpeg?auto=compress&cs=tinysrgb&w=400');">
+            <span class="img-credit">Pexels</span>
+          </div>
+          <div class="topic-content">
+            <h3>coral bleaching</h3>
+            <div class="fact"><i class="fas fa-temperature-high"></i> 50% of coral reefs lost; 90% may die at +1.5°C warming (IPCC).</div>
+            <div class="source-link"><a href="https://www.ipcc.ch/srocc/" target="_blank">IPCC SROCC 2019 ↗</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AIR -->
+    <section id="air">
+      <div class="page-title"><h2><i class="fas fa-wind"></i> air & atmosphere</h2></div>
+      <div class="card-grid">
+        <div class="topic-card">
+          <div class="topic-img" style="background-image: url('https://images.pexels.com/photos/3785933/pexels-photo-3785933.jpeg?auto=compress&cs=tinysrgb&w=400');">
+            <span class="img-credit">Pexels</span>
+          </div>
+          <div class="topic-content">
+            <h3>CO₂ at record high</h3>
+            <div class="fact"><i class="fas fa-chart-simple"></i> May 2023: 424 ppm – highest in 14 million years (NOAA).</div>
+            <div class="source-link"><a href="https://gml.noaa.gov/ccgg/trends/" target="_blank">NOAA GML ↗</a></div>
+          </div>
+        </div>
+        <div class="topic-card">
+          <div class="topic-img" style="background-image: url('https://images.pexels.com/photos/459728/pexels-photo-459728.jpeg?auto=compress&cs=tinysrgb&w=400');">
+            <span class="img-credit">Pexels</span>
+          </div>
+          <div class="topic-content">
+            <h3>air pollution</h3>
+            <div class="fact"><i class="fas fa-lungs"></i> 99% of world population breathes unhealthy air (WHO). 7M premature deaths/yr.</div>
+            <div class="source-link"><a href="https://www.who.int/health-topics/air-pollution" target="_blank">WHO 2022 ↗</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUMANS -->
+    <section id="humans">
+      <div class="page-title"><h2><i class="fas fa-person"></i> humans & health</h2></div>
+      <div class="card-grid">
+        <div class="topic-card">
+          <div class="topic-img" style="background-image: url('https://images.pexels.com/photos/3136673/pexels-photo-3136673.jpeg?auto=compress&cs=tinysrgb&w=400');">
+            <span class="img-credit">Pexels</span>
+          </div>
+          <div class="topic-content">
+            <h3>climate refugees</h3>
+            <div class="fact"><i class="fas fa-people-arrows"></i> 21.5 million people displaced yearly by weather events (IDMC).</div>
+            <div class="source-link"><a href="https://www.internal-displacement.org/global-report/grid2023/" target="_blank">IDMC 2023 ↗</a></div>
+          </div>
+        </div>
+        <div class="topic-card">
+          <div class="topic-img" style="background-image: url('https://images.pexels.com/photos/3832477/pexels-photo-3832477.jpeg?auto=compress&cs=tinysrgb&w=400');">
+            <span class="img-credit">Pexels</span>
+          </div>
+          <div class="topic-content">
+            <h3>heat stress</h3>
+            <div class="fact"><i class="fas fa-sun"></i> 1.2 billion people could face heat stress by 2100 if emissions high.</div>
+            <div class="source-link"><a href="https://www.pnas.org/doi/10.1073/pnas.2011258117" target="_blank">PNAS 2020 ↗</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PETITION / DONATION page (UPDATED with GCash number) -->
+    <section id="petition">
+      <div class="page-title"><h2><i class="fas fa-hand-holding-dollar"></i> support our action</h2></div>
+      <div class="info-block" style="background:var(--white);">
+        <div class="columns-2">
+          <div style="flex:1.2;">
+            <h3 style="color:var(--green);">Donate via GCash or card — fund cleanups, trees & animal sanctuaries</h3>
+            <p>Your contribution directly supports:<br>
+              <i class="fas fa-recycle" style="color:var(--blue);"></i> coastal & river cleanups <br>
+              <i class="fas fa-seedling" style="color:var(--green);"></i> reforestation (native trees) <br>
+              <i class="fas fa-dog" style="color:brown;"></i> wildlife rescue & shelter donations
+            </p>
+            <!-- GCash number prominently displayed -->
+            <div class="phone-block" style="background:#c2e0f0; font-size:1.4rem;">
+              <i class="fas fa-mobile-alt" style="color:var(--green);"></i> 
+              <span><strong>GCash donations:</strong> 0907 098 8226</span>
+            </div>
+            <div class="donation-options">
+              <label><input type="radio" name="donate" value="10"> ₱10</label>
+              <label><input type="radio" name="donate" value="25"> ₱25</label>
+              <label><input type="radio" name="donate" value="50"> ₱50</label>
+              <label><input type="radio" name="donate" value="custom"> other</label>
+            </div>
+            <form class="petition-form">
+              <input type="text" placeholder="Full name" required>
+              <input type="email" placeholder="Email address" required>
+              <textarea rows="2" placeholder="Optional message to our team"></textarea>
+              <button type="submit" class="btn"><i class="fas fa-check-circle"></i> pledge donation</button>
+            </form>
+          </div>
+          <div style="flex:0.7;">
+            <img src="https://images.pexels.com/photos/894325/pexels-photo-894325.jpeg?auto=compress&cs=tinysrgb&w=400" alt="tree planting" style="width:100%; border-radius:32px; border:5px solid var(--soft-blue);">
+            <p style="text-align:center; font-size:0.8rem;">Pexels · volunteer planting</p>
+          </div>
+        </div>
+        <hr>
+        <p><i class="fas fa-file-signature"></i> <strong>petition:</strong> we call on local governments to declare a climate emergency and fund nature-based solutions. <a href="#" style="color:var(--blue);">sign the petition →</a> (200k+ signatures)</p>
+      </div>
+    </section>
+
+    <!-- ABOUT US page (goal) -->
+    <section id="about">
+      <div class="page-title"><h2><i class="fas fa-people-group"></i> about us</h2></div>
+      <div class="info-block" style="background: #f0fcf0;">
+        <div style="display:flex; gap:20px; flex-wrap:wrap; align-items:center;">
+          <div style="min-width:200px;">
+            <i class="fas fa-globe-asia" style="font-size:5rem; color:var(--green);"></i>
+          </div>
+          <div>
+            <h3 style="color:var(--blue);">EcoVoice — our goal</h3>
+            <p style="font-size:1.2rem;">We are a youth‑led advocacy amplifying facts and funding frontline action. We believe in transparent, science‑backed hope. Every donation goes to vetted partners for tree planting, animal care, and waste cleanup. Founded in 2023, we’ve already financed 12 local initiatives.</p>
+            <p><i class="fas fa-check-circle" style="color:var(--green);"></i> 100% non‑profit · registered charity 98-7654321</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT US page with email AND new office number -->
+    <section id="contact">
+      <div class="page-title"><h2><i class="fas fa-envelope-open-text"></i> contact us</h2></div>
+      <div class="info-block" style="background: #e1f2f0;">
+        <div class="columns-2">
+          <div>
+            <h3>get in touch</h3>
+            <p><i class="fas fa-inbox"></i> we usually reply within 24h</p>
+            <!-- email -->
+            <div class="contact-item">
+              <i class="fas fa-envelope fa-2x" style="color:var(--blue);"></i>
+              <span style="font-size:1.2rem; word-break:break-all;">stellakenneth021@gmail.com</span>
+            </div>
+            <!-- office number (updated) -->
+            <div class="phone-block" style="margin-top:12px;">
+              <i class="fas fa-phone-alt" style="color:var(--green);"></i>
+              <span><strong>office:</strong> 0950 735 1909</span>
+            </div>
+            <!-- (GCash already shown in donation section) -->
+            <p style="margin-top:20px;"><i class="fas fa-mobile-alt"></i> GCash donations: 0907 098 8226 (see petition page)</p>
+          </div>
+          <div>
+            <form class="petition-form">
+              <input type="text" placeholder="Your name">
+              <input type="email" placeholder="Your email" value="">
+              <textarea rows="3" placeholder="Message for Stella/Kenneth ..."></textarea>
+              <button class="btn" type="submit"><i class="fas fa-paper-plane"></i> send message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><i class="fas fa-recycle"></i> 2025 EcoVoice — every act counts.  <br>  Images from Pexels (free license). Data sources linked. <br> 📞 office 0950-735-1909 · GCash 0907-098-8226</p>
+  </footer>
+
+  <!-- smooth hash navigation & form demo -->
+  <script>
+    // optional: prevent actual form submission for demo
+    document.querySelectorAll('form').forEach(f => {
+      f.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('✨ Thank you for your support! (demo — your message or pledge is noted)');
+      });
+    });
+  </script>
+</body>
+</html>
